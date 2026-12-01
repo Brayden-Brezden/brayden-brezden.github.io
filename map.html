@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VIU Nanaimo campus on a map — Brayden Brezden</title>
+    <meta name="description" content="A street map of Vancouver Island University's Nanaimo campus, where Brayden Brezden studies IT, with a 3D drawing stylus made in Three.js turning over it.">
+    <!-- Built from example A for Assignment 2: a Leaflet map with a
+         see-through Three.js layer on top. -->
+    <!-- My fonts, the same as the home page. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Literata:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <!-- My site's style.css first, so both pages read as one site; then
+         map.css, which only adds what the map needs. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="map.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="map.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to the map</a>
+
+    <!-- The same header as the home page: the ink screentone band, the
+         speech-bubble h1 and my nav. Links to the home page's sections
+         start with index.html, because they're on a different page. -->
+    <header>
+        <div class="container">
+            <h1>VIU Nanaimo</h1>
+            <p class="tagline">Where I study IT. A map by Brayden Brezden.</p>
+            <nav>
+                <a href="index.html#about">About Me</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="map.html">Map</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <!-- The form never goes to a server: map.js catches the submit
+             with event.preventDefault() and moves the map itself. -->
+        <form id="controls">
+            <div>
+                <label for="spot">Fly to</label>
+                <select id="spot" name="spot" required>
+                    <option value="viu">VIU Nanaimo campus</option>
+                    <option value="maffeo">Maffeo Sutton Park</option>
+                    <option value="bowen">Bowen Park</option>
+                </select>
+            </div>
+            <div>
+                <label for="zoom">Zoom (13 to 18)</label>
+                <input type="number" id="zoom" name="zoom" min="13" max="18" step="1" value="16" required>
+            </div>
+            <button type="submit">Apply</button>
+        </form>
+
+        <div class="map-wrap">
+            <div id="map" aria-describedby="map-description"></div>
+            <canvas id="scene" aria-hidden="true"></canvas>
+        </div>
+        <p id="map-description">A street map of Vancouver Island
+            University's Nanaimo campus, on the hill above Fifth Street. A
+            pink and black drawing stylus turns and bobs above the centre of
+            the campus. Drag the map or use the arrow keys to move it, and
+            the + and - keys to zoom. The form above the map flies it to the
+            campus, Maffeo Sutton Park or Bowen Park, at a zoom from 13 to
+            18; the stylus stays in the middle.</p>
+    </main>
+
+    <footer>
+        <p>The map tiles come from OpenStreetMap's servers, so they receive
+            the address of each visitor's computer, as any website does.
+            Map data &copy;
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap
+            contributors</a>.</p>
+    </footer>
+</body>
+</html>
+<!-- AI disclosure: built from the ITAS 191 example A (Leaflet + Three.js). Asked Claude to suggest models and forms (I chose the stylus and "fly to a spot", and the two parks), then to set the map on VIU, copy my header, nav and fonts onto this page, and write the form; the tagline and map description are Claude's drafts. Every prompt is in prompts.md. -->

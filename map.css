@@ -1,0 +1,73 @@
+/* map.css: only what the map page adds. Fonts, colours, the header, the
+   nav and the footer all come from style.css, which loads first. */
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    position: static;
+}
+
+/* The form above the map: each label sits over its input, and the three
+   parts share a row that wraps onto more lines on a phone. */
+#controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;         /* the button lines up with the inputs, not the labels */
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+#controls label {
+    display: block;                /* puts the label on its own line, above the input */
+}
+
+#controls select,
+#controls input,
+#controls button {
+    font: inherit;                 /* Literata, like the rest of the page; forms don't inherit fonts on their own */
+    padding: 0.3rem 0.6rem;
+    border: 2px solid #1a1a1a;     /* ink, like my section panels */
+}
+
+#controls button {
+    background-color: #c2255c;     /* accent: the colour that says "click" */
+    color: #ffffff;                /* white on accent, 5.66:1 */
+    cursor: pointer;
+}
+
+/* A clear keyboard focus ring, the same ink ring as my links. */
+#controls select:focus,
+#controls input:focus,
+#controls button:focus {
+    outline: 2px solid #1a1a1a;
+    outline-offset: 3px;
+}
+
+/* The map and the 3D layer share one box. The canvas sits on top of the
+   map and lets every click and drag through to it. */
+.map-wrap {
+    position: relative;
+    height: 70vh;
+    min-height: 320px;
+}
+
+#map {
+    height: 100%;
+}
+
+/* Leaflet draws its tiles at z-index 200 and its zoom buttons and
+   credit line at 800 and above, so 500 puts the pin between them. */
+#scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 500;
+    pointer-events: none;
+}
+
+/* AI disclosure: from the ITAS 191 example A. Claude removed the example's font and padding rules so style.css wins, and wrote the #controls form styles in my palette (ink borders, accent button, ink focus ring). Every prompt is in prompts.md. */
